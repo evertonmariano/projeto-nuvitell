@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Nuvitell Brand Colors */
+    --background: 210 20% 98%;
+    --foreground: 217 40% 18%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 217 40% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 217 40% 18%;
+
+    /* Navy primary from sidebar */
+    --primary: 217 40% 18%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Light gray secondary */
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 217 40% 18%;
+
+    --muted: 210 15% 94%;
+    --muted-foreground: 215 16% 47%;
+
+    /* Blue accent matching logo */
+    --accent: 200 80% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 20% 90%;
+    --input: 214 20% 90%;
+    --ring: 200 80% 50%;
+
+    --radius: 0.5rem;
+
+    /* Sidebar - Dark Navy */
+    --sidebar-background: 217 40% 18%;
+    --sidebar-foreground: 210 20% 90%;
+    --sidebar-primary: 200 80% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 217 35% 25%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 217 35% 25%;
+    --sidebar-ring: 200 80% 50%;
+
+    /* Custom Nuvitell tokens */
+    --nuvitell-blue: 200 80% 50%;
+    --nuvitell-navy: 217 40% 18%;
+    --nuvitell-light-blue: 200 70% 60%;
+    --nuvitell-sky: 200 90% 70%;
+    
+    /* Status colors */
+    --status-online: 142 76% 36%;
+    --status-offline: 0 72% 51%;
+    --status-warning: 38 92% 50%;
+    
+    /* Chart colors */
+    --chart-area: 200 80% 55%;
+    --chart-line: 200 90% 40%;
+    --chart-fill: 200 80% 50%;
+  }
+
+  .dark {
+    --background: 217 40% 12%;
+    --foreground: 210 20% 98%;
+
+    --card: 217 40% 15%;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 217 40% 15%;
+    --popover-foreground: 210 20% 98%;
+
+    --primary: 200 80% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 217 35% 22%;
+    --secondary-foreground: 210 20% 98%;
+
+    --muted: 217 32% 20%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 200 80% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 217 32% 25%;
+    --input: 217 32% 25%;
+    --ring: 200 80% 50%;
+
+    --sidebar-background: 217 45% 10%;
+    --sidebar-foreground: 210 20% 90%;
+    --sidebar-primary: 200 80% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 217 40% 18%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 217 40% 18%;
+    --sidebar-ring: 200 80% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .sidebar-item {
+    @apply flex items-center gap-3 px-4 py-3 text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors rounded-lg mx-2;
+  }
+
+  .sidebar-item-active {
+    @apply bg-sidebar-accent text-sidebar-foreground;
+  }
+
+  .stat-card {
+    @apply bg-card rounded-xl border border-border p-6 shadow-sm;
+  }
+
+  .data-table {
+    @apply w-full;
+  }
+
+  .data-table thead {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  .data-table th {
+    @apply px-4 py-3 text-left text-sm font-medium;
+  }
+
+  .data-table td {
+    @apply px-4 py-3 text-sm border-b border-border;
+  }
+
+  .data-table tbody tr:hover {
+    @apply bg-muted/50;
+  }
+
+  .status-badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .status-online {
+    @apply bg-green-100 text-green-800;
+  }
+
+  .status-offline {
+    @apply bg-red-100 text-red-800;
+  }
+
+  .status-call {
+    @apply bg-red-500 text-white;
+  }
+}
+
+@layer utilities {
+  .gradient-nuvitell {
+    background: linear-gradient(135deg, hsl(var(--nuvitell-blue)) 0%, hsl(var(--nuvitell-light-blue)) 100%);
+  }
+
+  .text-gradient-nuvitell {
+    background: linear-gradient(135deg, hsl(var(--nuvitell-blue)) 0%, hsl(var(--nuvitell-sky)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .shadow-nuvitell {
+    box-shadow: 0 4px 20px -4px hsl(var(--nuvitell-blue) / 0.25);
+  }
+}
